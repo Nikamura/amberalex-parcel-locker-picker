@@ -13,6 +13,15 @@ scopes = "write_shipping,read_orders,write_orders"
 [auth]
 redirect_urls = [ "https://amberalex-parcel-locker-picker.karolis.workers.dev/auth/callback" ]
 
+[network_access]
+# Servers the cart picker (extensions/cart-locker-picker) contacts on the online store.
+# Shopify requires this list; add a host here whenever plp-cart.js starts using one.
+allowed_sources = [
+  "https://amberalex-parcel-locker-picker.karolis.workers.dev", # locker API and carrier logos
+  "https://unpkg.com", # MapLibre GL script and stylesheet
+  "https://tiles.openfreemap.org", # map style, tiles, fonts and sprites
+]
+
 [webhooks]
 api_version = "2026-10"
 
